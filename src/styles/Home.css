@@ -1,0 +1,73 @@
+.home-section {
+  padding: 70px 0;
+  text-align: center;
+}
+
+.home-section h2 {
+  color: var(--navy);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-bottom: 30px;
+}
+
+.description {
+  max-width: 750px;
+  margin: 0 auto 35px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.service-card {
+  padding: 35px 20px;
+  background-color: var(--light-lavender);
+  border-radius: 10px;
+  color: var(--navy);
+}
+
+.service-areas {
+  background-color: var(--light-lavender);
+}
+
+.areas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.area-card {
+  background-color: var(--white);
+  padding: 60px 30px;
+  border-radius: 10px;
+}
+
+.area-card h3 {
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.gallery-placeholder {
+  min-height: 350px;
+  background-color: var(--light-lavender);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: var(--navy);
+}
+
+@media (max-width: 768px) {
+  .areas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-section {
+    padding: 45px 0;
+  }
+
+  .gallery-placeholder {
+    min-height: 220px;
+  }
+}

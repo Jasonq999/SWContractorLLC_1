@@ -50,3 +50,9 @@
     gap: 15px;
   }
 }
+
+.navbar-links .active {
+  color: var(--lavender);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}

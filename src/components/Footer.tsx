@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import logo from "../assets/logo.png";
 import "../styles/Footer.css";
 
@@ -12,16 +13,19 @@ function Footer() {
 
           <ul>
             <li>
-              <a href="#home">Home</a>
+              <Link to="/">Home</Link>
             </li>
             <li>
-              <a href="#about">About</a>
+              <Link to="/about">About</Link>
             </li>
             <li>
-              <a href="#services">Services</a>
+              <Link to="/#services">Services</Link>
             </li>
             <li>
-              <a href="#gallery">Gallery</a>
+              <Link to="/#gallery">Gallery</Link>
+            </li>
+            <li>
+              <Link to="/#contact">Contact</Link>
             </li>
           </ul>
         </div>

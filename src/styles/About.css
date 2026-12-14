@@ -1,0 +1,116 @@
+/* Page banner */
+
+.about-banner {
+  background-color: var(--light-lavender);
+  color: var(--navy);
+
+  padding: 75px 20px;
+  text-align: center;
+}
+
+.about-banner h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: 12px;
+}
+
+.about-banner p {
+  font-size: 1.1rem;
+}
+
+/* About sections */
+
+.about-section {
+  padding: 60px 0;
+}
+
+.about-section h2 {
+  color: var(--navy);
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.about-section p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+/* Mission */
+
+.mission-section {
+  background-color: var(--light-lavender);
+}
+
+/* Core values */
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.value-card {
+  background-color: var(--light-lavender);
+  padding: 30px;
+  border-radius: 12px;
+  border-top: 4px solid var(--lavender);
+}
+
+.value-card h3 {
+  color: var(--navy);
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+}
+
+.value-card p {
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+/* Call to action */
+
+.about-cta {
+  background-color: var(--light-lavender);
+  text-align: center;
+  padding: 50px 0;
+  color: var(--navy);
+}
+
+.about-cta img {
+  width: 190px;
+  height: 90px;
+  object-fit: cover;
+  margin: 0 auto 15px;
+}
+
+.about-cta h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.about-cta p {
+  margin-bottom: 25px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-section {
+    padding: 40px 0;
+  }
+
+  .about-banner {
+    padding: 50px 20px;
+  }
+}

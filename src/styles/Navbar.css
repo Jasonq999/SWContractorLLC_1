@@ -51,8 +51,18 @@
   }
 }
 
-.navbar-links .active {
+.navbar-links .active:not(.btn) {
   color: var(--lavender);
   text-decoration: underline;
   text-underline-offset: 6px;
+}
+
+.navbar-links .btn.active {
+  outline: 2px solid var(--lavender);
+  outline-offset: 4px;
+}
+
+.navbar-links a:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 4px;
 }

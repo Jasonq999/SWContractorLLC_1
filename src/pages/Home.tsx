@@ -37,9 +37,9 @@ function Home() {
             ))}
           </div>
 
-          <a href="#contact" className="btn">
+          <Link to="/contact" className="btn">
             Schedule Free Estimate
-          </a>
+          </Link>
         </div>
       </section>
 

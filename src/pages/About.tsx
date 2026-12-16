@@ -96,7 +96,7 @@ function About() {
 
           <p>Let us help you with your next roofing project.</p>
 
-          <Link to="/#contact" className="btn">
+          <Link to="/contact" className="btn">
             Schedule Free Estimate
           </Link>
         </div>

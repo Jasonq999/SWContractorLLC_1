@@ -58,7 +58,7 @@ function Services() {
             a free estimate.
           </p>
 
-          <Link to="/#contact" className="btn">
+          <Link to="/contact" className="btn">
             Schedule Free Estimate
           </Link>
         </div>

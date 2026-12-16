@@ -31,9 +31,9 @@ function Navbar() {
             </li>
 
             <li>
-              <Link to="/#contact" className="btn">
+              <NavLink to="/contact" className="btn">
                 Contact Us
-              </Link>
+              </NavLink>
             </li>
           </ul>
         </nav>

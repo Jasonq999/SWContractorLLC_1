@@ -1,4 +1,5 @@
 import "../styles/Hero.css";
+import { Link } from "react-router";
 
 function Hero() {
   return (
@@ -9,9 +10,9 @@ function Hero() {
         <p>Quality roofing services for your home and business.</p>
 
         <div className="hero-buttons">
-          <a href="#contact" className="btn">
+          <Link to="/contact" className="btn">
             Free Estimate
-          </a>
+          </Link>
 
           <a href="tel:+12156092154" className="btn">
             Contact

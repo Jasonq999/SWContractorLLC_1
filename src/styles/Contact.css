@@ -1,0 +1,102 @@
+.contact-banner {
+  padding: 75px 0;
+  background: var(--light-lavender);
+  color: var(--navy);
+  text-align: center;
+}
+
+.contact-banner h1 {
+  margin-bottom: 12px;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.15;
+}
+
+.contact-section {
+  padding: 64px 0;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 64px);
+}
+
+.contact-info {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  color: var(--navy);
+}
+
+.contact-form {
+  display: grid;
+  gap: 16px;
+  padding: clamp(20px, 4vw, 40px);
+  border-radius: 12px;
+  background: var(--navy);
+  color: var(--white);
+}
+
+.contact-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--lavender);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+  font-weight: 400;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form .btn {
+  justify-self: start;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+}
+
+.contact-form :is(input, select, textarea, button, a):focus-visible {
+  outline: 2px solid var(--lavender);
+  outline-offset: 3px;
+}
+
+.contact-status a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .contact-layout,
+  .contact-form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-banner {
+    padding: 50px 0;
+  }
+
+  .contact-section {
+    padding: 40px 0;
+  }
+}

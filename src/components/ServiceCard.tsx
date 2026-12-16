@@ -17,7 +17,7 @@ function ServiceCard({ service }: ServiceCardProps) {
 
         <p>{service.description}</p>
 
-        <Link to="/#contact" className="btn">
+        <Link to="/contact" className="btn">
           Request Estimate
         </Link>
       </div>

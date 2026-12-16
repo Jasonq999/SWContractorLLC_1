@@ -1,0 +1,74 @@
+.gallery-banner {
+  padding: 75px 20px;
+  background-color: var(--light-lavender);
+  color: var(--navy);
+  text-align: center;
+}
+
+.gallery-banner h1 {
+  margin-bottom: 12px;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+.gallery-section {
+  padding: 60px 0;
+  text-align: center;
+}
+
+.gallery-section h2 {
+  margin-bottom: 24px;
+  color: var(--navy);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.gallery-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.gallery-photo-placeholder,
+.gallery-map-placeholder {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background-color: var(--light-lavender);
+  color: var(--navy);
+}
+
+.gallery-photo-placeholder {
+  min-height: clamp(180px, 30vw, 380px);
+  font-weight: 600;
+}
+
+.gallery-note {
+  margin: 16px 0 20px;
+}
+
+.gallery-map-section {
+  background-color: var(--light-lavender);
+  scroll-margin-top: 24px;
+}
+
+.gallery-map-placeholder {
+  min-height: 360px;
+  border: 1px solid var(--lavender);
+  border-radius: 12px;
+  background-color: var(--white);
+}
+
+@media (max-width: 600px) {
+  .gallery-banner {
+    padding: 50px 20px;
+  }
+
+  .gallery-section {
+    padding: 40px 0;
+  }
+
+  .gallery-map-placeholder {
+    min-height: 260px;
+  }
+}

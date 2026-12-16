@@ -64,6 +64,11 @@ function Home() {
       <section className="home-section" id="gallery">
         <div className="container">
           <h2>Our Work</h2>
+          <p className="gallery-link">
+            <Link to="/gallery" className="btn">
+              View Project Gallery
+            </Link>
+          </p>
 
           <div className="gallery-placeholder">
             Project photographs coming soon.

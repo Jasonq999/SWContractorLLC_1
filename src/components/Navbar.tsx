@@ -27,7 +27,7 @@ function Navbar() {
             </li>
 
             <li>
-              <Link to="/#gallery">Gallery</Link>
+              <NavLink to="/gallery">Gallery</NavLink>
             </li>
 
             <li>

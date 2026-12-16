@@ -1,13 +1,15 @@
+import { Link } from "react-router";
+import { services } from "../data/services";
 import Hero from "../components/Hero";
 import "../styles/Home.css";
 
-const services = [
-  "Roof Installation",
-  "Roof Repairs",
-  "Roof Replacement",
-  "Roof Inspections",
-  "Gutter Services",
-];
+// const services = [
+//   "Roof Installation",
+//   "Roof Repairs",
+//   "Roof Replacement",
+//   "Roof Inspections",
+//   "Gutter Services",
+// ];
 
 function Home() {
   return (
@@ -25,9 +27,13 @@ function Home() {
 
           <div className="services-grid" id="services">
             {services.map((service) => (
-              <article className="service-card" key={service}>
-                <h3>{service}</h3>
-              </article>
+              <Link
+                to={`/services#${service.id}`}
+                className="service-card"
+                key={service.id}
+              >
+                <h3>{service.title}</h3>
+              </Link>
             ))}
           </div>
 

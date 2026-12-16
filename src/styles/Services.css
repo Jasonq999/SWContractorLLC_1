@@ -1,0 +1,191 @@
+/* Services banner */
+
+.services-banner {
+  background-color: var(--light-lavender);
+  color: var(--navy);
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.services-banner h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: 12px;
+}
+
+.services-banner p {
+  font-size: 1.1rem;
+}
+
+/* Roofing service cards */
+
+.services-section {
+  padding: 70px 0;
+}
+
+.roofing-services-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.roofing-service-card {
+  display: flex;
+  flex-direction: column;
+
+  flex: 0 1 calc((100% - 50px) / 3);
+
+  background-color: var(--white);
+  border: 1px solid #e4e4e4;
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  box-shadow: 0 4px 12px rgba(19, 26, 65, 0.05);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.roofing-service-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow: 0 8px 20px rgba(19, 26, 65, 0.12);
+}
+
+/* Temporary service image */
+
+.service-image-placeholder {
+  height: 200px;
+
+  background-color: var(--light-lavender);
+  color: var(--navy);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Card content */
+
+.service-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  padding: 25px;
+}
+
+.service-card-content h2 {
+  font-size: 1.4rem;
+  color: var(--navy);
+  margin-bottom: 15px;
+}
+
+.service-card-content p {
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.service-card-content .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* Service areas */
+
+.services-area-section {
+  background-color: var(--light-lavender);
+  padding: 60px 0;
+  text-align: center;
+}
+
+.services-area-section h2 {
+  color: var(--navy);
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.services-area-description {
+  margin-bottom: 30px;
+}
+
+.services-area-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.service-region-card {
+  padding: 60px 30px;
+
+  background-color: var(--white);
+  border-radius: 12px;
+}
+
+.service-region-card h3 {
+  color: var(--navy);
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+
+/* Call to action */
+
+.services-cta {
+  text-align: center;
+  padding: 60px 0;
+  color: var(--navy);
+}
+
+.services-cta h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.services-cta p {
+  margin-bottom: 25px;
+}
+
+/* Responsive design */
+
+@media (max-width: 900px) {
+  .roofing-service-card {
+    flex-basis: calc((100% - 25px) / 2);
+  }
+}
+
+@media (max-width: 600px) {
+  .roofing-service-card {
+    flex-basis: 100%;
+  }
+
+  .services-area-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-banner {
+    padding: 50px 20px;
+  }
+
+  .services-section {
+    padding: 40px 0;
+  }
+
+  .service-image-placeholder {
+    height: 170px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roofing-service-card {
+    transition: none;
+  }
+
+  .roofing-service-card:hover {
+    transform: none;
+  }
+}

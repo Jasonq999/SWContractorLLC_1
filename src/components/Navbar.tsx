@@ -23,7 +23,7 @@ function Navbar() {
             </li>
 
             <li>
-              <Link to="/#services">Services</Link>
+              <NavLink to="/services">Services</NavLink>
             </li>
 
             <li>

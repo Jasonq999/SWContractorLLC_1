@@ -29,8 +29,7 @@
   border-radius: 12px;
 }
 
-.gallery-photo-placeholder,
-.gallery-map-placeholder {
+.gallery-photo-placeholder {
   display: grid;
   place-items: center;
   padding: 20px;
@@ -52,13 +51,6 @@
   scroll-margin-top: 24px;
 }
 
-.gallery-map-placeholder {
-  min-height: 360px;
-  border: 1px solid var(--lavender);
-  border-radius: 12px;
-  background-color: var(--white);
-}
-
 @media (max-width: 600px) {
   .gallery-banner {
     padding: 50px 20px;
@@ -67,8 +59,18 @@
   .gallery-section {
     padding: 40px 0;
   }
+}
 
-  .gallery-map-placeholder {
-    min-height: 260px;
-  }
+.project-map-frame {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.project-map {
+  height: clamp(320px, 50vh, 540px);
+}
+
+.project-map-status {
+  margin: 12px 0 0;
+  color: var(--navy);
 }

@@ -1,3 +1,4 @@
+import ProjectMap from "../components/ProjectMap";
 import { Link } from "react-router";
 import "../styles/Gallery.css";
 
@@ -21,7 +22,7 @@ export default function Gallery() {
           <p className="gallery-note">Project photos coming soon.</p>
 
           <Link to="/gallery#project-map" className="btn">
-            View Map Section
+            View Map
           </Link>
         </div>
       </section>
@@ -33,9 +34,7 @@ export default function Gallery() {
       >
         <div className="container">
           <h2 id="map-title">Project Map</h2>
-          <div className="gallery-map-placeholder">
-            <p>The interactive project map is coming soon.</p>
-          </div>
+          <ProjectMap />
         </div>
       </section>
     </main>

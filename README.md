@@ -39,9 +39,13 @@ Routes live in `src/App.tsx`. Page components are in `src/pages/`, shared UI in 
 
 When hosting the production build, configure the server to serve `index.html` for client-side routes such as `/contact` on refresh.
 
+## Gallery projects
+
+Edit `src/data/projects.ts` to add projects. Coordinates use longitude followed by latitude. The demo pin uses a city-level location. Use an approximate location for residential jobs and publish only approved details and photos.
+
 ## Roadmap
 
-- Connect Google Maps markers to project details and before-and-after photos.
+- Replace the demo marker with approved project information and add before-and-after photos.
 - Enable online estimate delivery and show submission results.
 - Add English and Spanish language options.
 - Build a Spanish-friendly dashboard for managing projects and photos.

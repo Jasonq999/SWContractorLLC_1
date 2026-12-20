@@ -1,12 +1,17 @@
 import { useEffect, useRef, useState } from "react";
-import type { Map } from "maplibre-gl";
+import { projects, type GalleryProject } from "../data/projects";
+import type { Map, Marker } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 
 const mapStyle = "https://tiles.openfreemap.org/styles/liberty";
 const serviceAreaCenter: [number, number] = [-76.04, 40.2];
 
-export default function ProjectMap() {
+interface ProjectMapProps {
+  onSelectProject: (project: GalleryProject) => void;
+}
+
+export default function ProjectMap({ onSelectProject }: ProjectMapProps) {
   const container = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<
     "loading" | "slow" | "ready" | "unavailable"
@@ -18,11 +23,12 @@ export default function ProjectMap() {
 
     let disposed = false;
     let map: Map | undefined;
+    const markers: Marker[] = [];
     const timeout = window.setTimeout(() => setStatus("slow"), 15000);
 
     async function initializeMap(element: HTMLDivElement) {
       try {
-        const { Map, NavigationControl, setWorkerUrl } =
+        const { Map, Marker, NavigationControl, setWorkerUrl } =
           await import("maplibre-gl");
         if (disposed) return;
 
@@ -47,9 +53,28 @@ export default function ProjectMap() {
           }
         });
 
+        const loadedMap = map;
         map.once("load", () => {
           window.clearTimeout(timeout);
           setStatus("ready");
+
+          for (const project of projects) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "project-map-pin";
+            button.setAttribute(
+              "aria-label",
+              `View ${project.isDemo ? "demo " : ""}${project.title} in ${project.location}`,
+            );
+            button.setAttribute("aria-controls", "project-details");
+            button.addEventListener("click", () => onSelectProject(project));
+
+            markers.push(
+              new Marker({ element: button })
+                .setLngLat(project.coordinates)
+                .addTo(loadedMap),
+            );
+          }
         });
       } catch (error) {
         if (disposed) return;
@@ -69,9 +94,10 @@ export default function ProjectMap() {
     return () => {
       disposed = true;
       window.clearTimeout(timeout);
+      markers.forEach((marker) => marker.remove());
       map?.remove();
     };
-  }, []);
+  }, [onSelectProject]);
 
   const statusMessage = {
     loading: "Loading map…",

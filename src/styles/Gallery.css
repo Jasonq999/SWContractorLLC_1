@@ -21,29 +21,8 @@
   font-size: clamp(1.75rem, 4vw, 2.5rem);
 }
 
-.gallery-comparison {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
-  overflow: hidden;
-  border-radius: 12px;
-}
-
-.gallery-photo-placeholder {
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background-color: var(--light-lavender);
-  color: var(--navy);
-}
-
-.gallery-photo-placeholder {
-  min-height: clamp(180px, 30vw, 380px);
-  font-weight: 600;
-}
-
-.gallery-note {
-  margin: 16px 0 20px;
+.gallery-map-link {
+  margin-top: 20px;
 }
 
 .gallery-map-section {
@@ -127,4 +106,107 @@
 
 .project-details p + p {
   margin-top: 8px;
+}
+
+.gallery-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.project-comparison {
+  margin-top: 20px;
+}
+
+.project-comparison-images {
+  position: relative;
+  aspect-ratio: 12 / 5;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--light-lavender);
+  margin: 8px 0 12px;
+}
+
+.project-comparison-images img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-comparison-label {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--navy);
+  color: var(--white);
+}
+
+.project-comparison-label + .project-comparison-label {
+  left: auto;
+  right: 8px;
+}
+
+.project-comparison-line {
+  position: absolute;
+  inset-block: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--white);
+  box-shadow: 0 0 3px var(--navy);
+}
+
+.project-comparison input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--navy);
+}
+
+.gallery-featured-comparison {
+  scroll-margin-top: 24px;
+}
+
+.gallery-featured-comparison .project-comparison {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.project-photos-title {
+  margin-top: 20px;
+}
+
+.project-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.project-photo-grid figure {
+  margin: 0;
+}
+
+.project-photo-grid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--light-lavender);
+  border-radius: 8px;
+}
+
+.project-photo-grid figcaption {
+  margin-top: 6px;
+}
+
+.project-comparison-link {
+  display: inline-block;
+  margin-top: 12px;
+  text-decoration: underline;
 }

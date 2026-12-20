@@ -43,9 +43,13 @@ When hosting the production build, configure the server to serve `index.html` fo
 
 Edit `src/data/projects.ts` to add projects. Coordinates use longitude followed by latitude. The demo pin uses a city-level location. Use an approximate location for residential jobs and publish only approved details and photos.
 
+To add a comparison, place the two images in `src/assets/projects/`, import them in `src/data/projects.ts`, and add a `comparison` entry with `before` and `after` image URLs and alt text. Use photos taken from the same angle with matching crops. The demo uses roof illustrations. The first project with a comparison appears above the map by default. Selecting a project with its own comparison updates that section.
+
+For additional job photos, add a separate `photos` array to the project with imported `src`, descriptive `alt`, and optional `caption` values. These photos appear below the map when the project is selected.
+
 ## Roadmap
 
-- Replace the demo marker with approved project information and add before-and-after photos.
+- Replace the demo marker and illustrations with approved project details and photos.
 - Enable online estimate delivery and show submission results.
 - Add English and Spanish language options.
 - Build a Spanish-friendly dashboard for managing projects and photos.

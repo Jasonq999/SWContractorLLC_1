@@ -58,10 +58,16 @@ For additional job photos, add a separate `photos` array to the project with imp
 
 Use the language selector in the main navigation to switch between English and Spanish. The browser remembers the selection. When adding site copy or a project description, add its Spanish translation in `src/i18n/es.ts`. English is shown when a translation is missing. Basemap labels are supplied by OpenFreeMap.
 
+## Project dashboard
+
+Run `npm run dev` and open `/admin` to create, edit, and download project drafts. Choose Español in the main navigation for Spanish. Drafts stay in the current browser and can be exported individually as JSON. Use a city or general area for the job location.
+
+The dashboard route is included in development builds only. The public gallery still uses `src/data/projects.ts`. Someone maintaining the site can use a downloaded draft to prepare a gallery entry.
+
 ## Roadmap
 
 - Replace the demo marker and illustrations with approved project details and photos.
 - Configure the live estimate notification inbox and verify delivery before launch.
-- Build a Spanish-friendly dashboard for managing projects and photos.
+- Add authenticated publishing and photo uploads to the project dashboard.
 
 Before launch, replace the watermarked hero image and service placeholders with approved photos.

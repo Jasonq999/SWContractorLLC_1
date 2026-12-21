@@ -119,7 +119,22 @@ const spanish: Readonly<Record<string, string>> = {
   "Thanks. Your estimate request was submitted.": "Gracias. Su solicitud de presupuesto fue enviada.",
   "We couldn’t confirm delivery. Your details are still here. Try again or call": "No pudimos confirmar el envío. Sus datos siguen aquí. Inténtelo de nuevo o llame al",
   "Please call to request a free estimate.": "Llame para solicitar un presupuesto gratis.",
-  "Language": "Idioma"
+  "Language": "Idioma",
+  "Project Dashboard": "Panel de proyectos",
+  "Drafts stay in this browser. Download a copy to share with the website maintainer.": "Los borradores se guardan en este navegador. Descargue una copia para compartirla con la persona que mantiene el sitio web.",
+  "Saved Drafts": "Borradores guardados",
+  "New Draft": "Nuevo borrador",
+  "Edit": "Editar",
+  "Download Draft": "Descargar borrador",
+  "No drafts saved yet.": "Todavía no hay borradores guardados.",
+  "Edit Draft": "Editar borrador",
+  "Project Title": "Título del proyecto",
+  "City or Area": "Ciudad o zona",
+  "Work Description": "Descripción del trabajo",
+  "Save Draft": "Guardar borrador",
+  "Enter a title, location, and description.": "Ingrese un título, una ubicación y una descripción.",
+  "The browser couldn’t save this draft. Your entries are still in the form.": "El navegador no pudo guardar el borrador. Los datos siguen en el formulario.",
+  "Draft saved on this browser.": "Borrador guardado en este navegador."
 };
 
 export default spanish;

@@ -1,0 +1,71 @@
+.project-dashboard {
+  padding-block: 48px;
+  color: var(--navy);
+}
+
+.project-dashboard header p {
+  margin-block: 8px 24px;
+}
+
+.project-dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.project-dashboard-grid > section,
+.dashboard-editor {
+  display: grid;
+  gap: 16px;
+  padding: clamp(16px, 3vw, 28px);
+  border-radius: 12px;
+  background: var(--light-lavender);
+  overflow-wrap: anywhere;
+}
+
+.dashboard-editor label,
+.dashboard-drafts {
+  display: grid;
+  gap: 8px;
+}
+
+.dashboard-editor label {
+  font-weight: 600;
+}
+
+.dashboard-editor :is(input, select, textarea),
+.dashboard-actions button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--navy);
+  border-radius: 8px;
+  background: var(--white);
+  color: inherit;
+  font: inherit;
+}
+
+.dashboard-drafts li {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--white);
+}
+
+.dashboard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.project-dashboard button {
+  justify-self: start;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .project-dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

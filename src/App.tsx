@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router";
 
 import Navbar from "./components/Navbar";
@@ -9,6 +9,10 @@ import About from "./pages/About";
 import Services from "./pages/Services";
 import Gallery from "./pages/Gallery";
 import Contact from "./pages/Contact";
+
+const ProjectDashboard = import.meta.env.DEV
+  ? lazy(() => import("./pages/ProjectDashboard"))
+  : null;
 
 function App() {
   const { pathname, hash } = useLocation();
@@ -31,6 +35,11 @@ function App() {
         <Route path="/services" element={<Services />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/contact" element={<Contact />} />
+        {ProjectDashboard && (
+          <Route path="/admin" element={
+            <Suspense fallback={null}><ProjectDashboard /></Suspense>
+          } />
+        )}
       </Routes>
 
       <Footer />

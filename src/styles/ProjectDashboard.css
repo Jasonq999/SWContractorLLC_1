@@ -69,3 +69,15 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.admin-access {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding-block: 24px;
+  color: var(--navy);
+}
+
+.admin-access .dashboard-editor {
+  width: min(100%, 460px);
+}

@@ -60,14 +60,25 @@ Use the language selector in the main navigation to switch between English and S
 
 ## Project dashboard
 
-Run `npm run dev` and open `/admin` to create, edit, and download project drafts. Choose Español in the main navigation for Spanish. Drafts stay in the current browser and can be exported individually as JSON. Use a city or general area for the job location.
+Open `/admin` to create, edit, and download project drafts. Choose Español in the main navigation for Spanish. Use a city or general area for the job location.
 
-The dashboard route is included in development builds only. The public gallery still uses `src/data/projects.ts`. Someone maintaining the site can use a downloaded draft to prepare a gallery entry.
+With Supabase configured, approved accounts can sign in and save private drafts across devices. The local draft editor remains available in development without Supabase. The public gallery uses `src/data/projects.ts`.
 
 ## Roadmap
 
 - Replace the demo marker and illustrations with approved project details and photos.
 - Configure the live estimate notification inbox and verify delivery before launch.
-- Add authenticated publishing and photo uploads to the project dashboard.
+- Add map pin placement, photo uploads, and publishing to the project dashboard.
 
 Before launch, replace the watermarked hero image and service placeholders with approved photos.
+
+### Enable sign-in and shared drafts
+
+1. Create a Supabase project. Run `supabase/migrations/202612210001_project_drafts.sql` once in its SQL Editor.
+2. Under Authentication, disable public signup and create your dad’s email/password user as a confirmed user. Copy the user’s UUID.
+3. In the SQL Editor, run `insert into public.project_admins (user_id) values ('YOUR-USER-UUID');` with that UUID. Each approved user sees only their own drafts.
+4. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in `.env.local`. Use the browser publishable key from the project settings. Keep server-side keys out of Vite variables.
+5. Restart Vite and open `/admin`. Sign in from two browsers and verify a draft saved in one loads in the other. Test that a signed-out visitor sees the login and an account without membership is denied.
+6. Set the Vite variables in the hosting build settings, rebuild, and use the deployed site’s `/admin` address.
+
+Local browser drafts are kept separate. Download any drafts you want to keep and re-enter them after setting up shared storage. Map pin placement, photos, and public publishing are separate milestones.

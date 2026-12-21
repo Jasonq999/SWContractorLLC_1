@@ -134,7 +134,21 @@ const spanish: Readonly<Record<string, string>> = {
   "Save Draft": "Guardar borrador",
   "Enter a title, location, and description.": "Ingrese un título, una ubicación y una descripción.",
   "The browser couldn’t save this draft. Your entries are still in the form.": "El navegador no pudo guardar el borrador. Los datos siguen en el formulario.",
-  "Draft saved on this browser.": "Borrador guardado en este navegador."
+  "Draft saved on this browser.": "Borrador guardado en este navegador.",
+  "Dashboard access": "Acceso al panel",
+  "Password": "Contraseña",
+  "Sign In": "Iniciar sesión",
+  "Sign Out": "Cerrar sesión",
+  "Checking dashboard access…": "Verificando el acceso al panel…",
+  "The project dashboard is not configured.": "El panel de proyectos aún no está configurado.",
+  "This account does not have dashboard access.": "Esta cuenta no tiene acceso al panel.",
+  "Could not load drafts. Refresh the page to try again.": "No se pudieron cargar los borradores. Actualice la página para volver a intentarlo.",
+  "Could not sign in. Check your email and password and try again.": "No se pudo iniciar sesión. Revise su correo y contraseña e inténtelo de nuevo.",
+  "Could not sign out. Try again.": "No se pudo cerrar la sesión. Inténtelo de nuevo.",
+  "Drafts are private and available when you sign in on another device.": "Los borradores son privados. Puede verlos al iniciar sesión en otro dispositivo.",
+  "Draft saved online.": "Borrador guardado en línea.",
+  "Could not save this draft. Your entries are still in the form.": "No se pudo guardar el borrador. Los datos siguen en el formulario.",
+  "Saving…": "Guardando…"
 };
 
 export default spanish;

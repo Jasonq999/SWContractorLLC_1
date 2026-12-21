@@ -3,13 +3,7 @@ import { services } from "../data/services";
 import { useLanguage } from "../i18n/language";
 import "../styles/ProjectDashboard.css";
 
-interface ProjectDraft {
-  id: string;
-  title: string;
-  location: string;
-  serviceId: string;
-  description: string;
-}
+import type { ProjectDraft } from "../lib/projectDrafts";
 
 const storageKey = "sw-contractor-project-drafts";
 const emptyDraft: ProjectDraft = {
@@ -37,11 +31,20 @@ function loadDrafts(): ProjectDraft[] {
   }
 }
 
-export default function ProjectDashboard() {
+interface ProjectDashboardProps {
+  sharedDrafts?: ProjectDraft[];
+  onSaveSharedDraft?: (draft: ProjectDraft) => Promise<void>;
+}
+
+export default function ProjectDashboard({
+  sharedDrafts,
+  onSaveSharedDraft,
+}: ProjectDashboardProps) {
   const { t } = useLanguage();
-  const [drafts, setDrafts] = useState(loadDrafts);
+  const [drafts, setDrafts] = useState(() => sharedDrafts ?? loadDrafts());
   const [editor, setEditor] = useState(emptyDraft);
   const [message, setMessage] = useState("");
+  const [saving, setSaving] = useState(false);
 
   function updateField(field: Exclude<keyof ProjectDraft, "id">, value: string) {
     setEditor((current) => ({ ...current, [field]: value }));
@@ -53,8 +56,9 @@ export default function ProjectDashboard() {
     setMessage("");
   }
 
-  function saveDraft(event: FormEvent<HTMLFormElement>) {
+  async function saveDraft(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (saving) return;
     const draft = {
       ...editor,
       id: editor.id || crypto.randomUUID(),
@@ -68,20 +72,25 @@ export default function ProjectDashboard() {
       return;
     }
 
-    const nextDrafts = editor.id
-      ? drafts.map((item) => item.id === editor.id ? draft : item)
+    const nextDrafts = drafts.some((item) => item.id === draft.id)
+      ? drafts.map((item) => item.id === draft.id ? draft : item)
       : [...drafts, draft];
 
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(nextDrafts));
-    } catch {
-      setMessage("The browser couldn’t save this draft. Your entries are still in the form.");
-      return;
-    }
-
-    setDrafts(nextDrafts);
+    setSaving(true);
     setEditor(draft);
-    setMessage("Draft saved on this browser.");
+    try {
+      if (onSaveSharedDraft) {
+        await onSaveSharedDraft(draft);
+      } else {
+        localStorage.setItem(storageKey, JSON.stringify(nextDrafts));
+      }
+      setDrafts(nextDrafts);
+      setMessage(onSaveSharedDraft ? "Draft saved online." : "Draft saved on this browser.");
+    } catch {
+      setMessage("Could not save this draft. Your entries are still in the form.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   function downloadDraft(draft: ProjectDraft) {
@@ -102,13 +111,15 @@ export default function ProjectDashboard() {
     <main className="container project-dashboard">
       <header>
         <h1>{t("Project Dashboard")}</h1>
-        <p>{t("Drafts stay in this browser. Download a copy to share with the website maintainer.")}</p>
+        <p>{t(onSaveSharedDraft
+          ? "Drafts are private and available when you sign in on another device."
+          : "Drafts stay in this browser. Download a copy to share with the website maintainer.")}</p>
       </header>
 
       <div className="project-dashboard-grid">
         <section aria-labelledby="saved-drafts">
           <h2 id="saved-drafts">{t("Saved Drafts")}</h2>
-          <button type="button" className="btn" onClick={() => openEditor(emptyDraft)}>
+          <button type="button" className="btn" disabled={saving} onClick={() => openEditor(emptyDraft)}>
             {t("New Draft")}
           </button>
           {drafts.length ? (
@@ -118,7 +129,7 @@ export default function ProjectDashboard() {
                   <h3>{draft.title}</h3>
                   <p>{draft.location}</p>
                   <div className="dashboard-actions">
-                    <button type="button" onClick={() => openEditor(draft)}>
+                    <button type="button" disabled={saving} onClick={() => openEditor(draft)}>
                       {t("Edit")}
                     </button>
                     <button type="button" onClick={() => downloadDraft(draft)}>
@@ -137,17 +148,17 @@ export default function ProjectDashboard() {
           <h2>{editor.id ? t("Edit Draft") : t("New Draft")}</h2>
           <label>
             {t("Project Title")}
-            <input required maxLength={120} value={editor.title}
+            <input disabled={saving} required maxLength={120} value={editor.title}
               onChange={(event) => updateField("title", event.currentTarget.value)} />
           </label>
           <label>
             {t("City or Area")}
-            <input required maxLength={120} value={editor.location}
+            <input disabled={saving} required maxLength={120} value={editor.location}
               onChange={(event) => updateField("location", event.currentTarget.value)} />
           </label>
           <label>
             {t("Service")}
-            <select value={editor.serviceId}
+            <select disabled={saving} value={editor.serviceId}
               onChange={(event) => updateField("serviceId", event.currentTarget.value)}>
               <option value="">{t("Select a service or leave blank")}</option>
               {services.map((service) => (
@@ -157,10 +168,10 @@ export default function ProjectDashboard() {
           </label>
           <label>
             {t("Work Description")}
-            <textarea required rows={5} maxLength={2000} value={editor.description}
+            <textarea disabled={saving} required rows={5} maxLength={2000} value={editor.description}
               onChange={(event) => updateField("description", event.currentTarget.value)} />
           </label>
-          <button type="submit" className="btn">{t("Save Draft")}</button>
+          <button type="submit" className="btn" disabled={saving}>{t(saving ? "Saving…" : "Save Draft")}</button>
           <p role="status">{message && t(message)}</p>
         </form>
       </div>

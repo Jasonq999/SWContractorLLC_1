@@ -210,3 +210,27 @@
   margin-top: 12px;
   text-decoration: underline;
 }
+
+.project-filter {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-bottom: 16px;
+  text-align: left;
+  color: var(--navy);
+}
+
+.project-filter label {
+  font-weight: 600;
+}
+
+.project-filter select {
+  width: min(100%, 280px);
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--navy);
+  border-radius: 8px;
+  background: var(--white);
+  color: inherit;
+  font: inherit;
+}

@@ -29,9 +29,16 @@ Open the local URL printed by Vite, usually http://localhost:5173. The current f
 | `/about` | Presents the company history, mission, and values |
 | `/services` | Lists five roofing and gutter services and the regions served |
 | `/gallery` | Reserves space for before-and-after photos and a project map |
-| `/contact` | Provides click-to-call and a form with browser validation |
+| `/contact` | Provides click-to-call and an estimate form when configured |
 
-**Estimate requests currently go through the phone number.** The form checks input locally and displays a delivery notice. It does not transmit or store requests.
+## Online estimate requests
+
+1. Create a Formspree form and configure its notification recipient using the business inbox.
+2. In the repository root, copy `.env.example` to `.env.local`. Set `VITE_FORMSPREE_FORM_ID` to the ID after `/f/` in the Formspree endpoint.
+3. Restart Vite, visit `/contact`, and send a test request with your own details. Check the submission in Formspree and confirm the notification reaches the inbox.
+4. Set the same variable in the production build environment and rebuild when deploying.
+
+The form ID is public in the browser bundle. Formspree receives the submitted contact details and message. With an empty form ID the site offers click-to-call.
 
 ## Working on the site
 
@@ -50,7 +57,7 @@ For additional job photos, add a separate `photos` array to the project with imp
 ## Roadmap
 
 - Replace the demo marker and illustrations with approved project details and photos.
-- Enable online estimate delivery and show submission results.
+- Configure the live estimate notification inbox and verify delivery before launch.
 - Add English and Spanish language options.
 - Build a Spanish-friendly dashboard for managing projects and photos.
 

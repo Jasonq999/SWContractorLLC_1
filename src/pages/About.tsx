@@ -1,3 +1,4 @@
+import { useLanguage } from "../i18n/language";
 import { Link } from "react-router";
 import logo from "../assets/logo.png";
 import "../styles/About.css";
@@ -36,52 +37,47 @@ const coreValues = [
 ];
 
 function About() {
+  const { t } = useLanguage();
   return (
     <main className="about-page">
       <section className="about-banner">
-        <h1>About Us</h1>
-        <p>Quality workmanship. Family values.</p>
+        <h1>{t("About Us")}</h1>
+        <p>{t("Quality workmanship. Family values.")}</p>
       </section>
 
       <section className="about-section">
         <div className="container">
-          <h2>Who We Are</h2>
+          <h2>{t("Who We Are")}</h2>
 
           <p>
-            Founded in 2018, SW Contractor LLC is a family-owned roofing
-            business built on hard work, trust, and dedication.
+            {t("Founded in 2018, SW Contractor LLC is a family-owned roofing business built on hard work, trust, and dedication.")}
           </p>
 
           <p>
-            We provide roofing and gutter services to homeowners and businesses
-            throughout Philadelphia and Central Pennsylvania. Our goal is to
-            deliver reliable solutions that meet the needs of each customer.
+            {t("We provide roofing and gutter services to homeowners and businesses throughout Philadelphia and Central Pennsylvania. Our goal is to deliver reliable solutions that meet the needs of each customer.")}
           </p>
         </div>
       </section>
 
       <section className="about-section mission-section">
         <div className="container">
-          <h2>Our Mission</h2>
+          <h2>{t("Our Mission")}</h2>
 
           <p>
-            Our mission is to provide quality roofing services that protect our
-            customers' homes and businesses. We strive to build lasting
-            relationships through dependable service, honest communication, and
-            quality workmanship.
+            {t("Our mission is to provide quality roofing services that protect our customers' homes and businesses. We strive to build lasting relationships through dependable service, honest communication, and quality workmanship.")}
           </p>
         </div>
       </section>
 
       <section className="about-section">
         <div className="container">
-          <h2>Our Core Values</h2>
+          <h2>{t("Our Core Values")}</h2>
 
           <div className="values-grid">
             {coreValues.map((value) => (
-              <article className="value-card" key={value.title}>
-                <h3>{value.title}</h3>
-                <p>{value.description}</p>
+              <article className="value-card" key={t(value.title)}>
+                <h3>{t(value.title)}</h3>
+                <p>{t(value.description)}</p>
               </article>
             ))}
           </div>
@@ -92,12 +88,12 @@ function About() {
         <div className="container">
           <img src={logo} alt="SW Contractor LLC" />
 
-          <h2>Protect What Matters Most</h2>
+          <h2>{t("Protect What Matters Most")}</h2>
 
-          <p>Let us help you with your next roofing project.</p>
+          <p>{t("Let us help you with your next roofing project.")}</p>
 
           <Link to="/contact" className="btn">
-            Schedule Free Estimate
+            {t("Schedule Free Estimate")}
           </Link>
         </div>
       </section>

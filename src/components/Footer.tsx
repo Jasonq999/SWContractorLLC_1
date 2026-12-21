@@ -1,44 +1,46 @@
+import { useLanguage } from "../i18n/language";
 import { Link } from "react-router";
 import logo from "../assets/logo.png";
 import "../styles/Footer.css";
 
 function Footer() {
+  const { t } = useLanguage();
   return (
     <footer className="footer" id="contact">
       <div className="container footer-container">
         <img src={logo} alt="SW Contractor LLC" />
 
         <div>
-          <h3>Quick Links</h3>
+          <h3>{t("Quick Links")}</h3>
 
           <ul>
             <li>
-              <Link to="/">Home</Link>
+              <Link to="/">{t("Home")}</Link>
             </li>
             <li>
-              <Link to="/about">About</Link>
+              <Link to="/about">{t("About")}</Link>
             </li>
             <li>
-              <Link to="/services">Services</Link>
+              <Link to="/services">{t("Services")}</Link>
             </li>
             <li>
-              <Link to="/gallery">Gallery</Link>
+              <Link to="/gallery">{t("Gallery")}</Link>
             </li>
             <li>
-              <Link to="/contact">Contact</Link>
+              <Link to="/contact">{t("Contact")}</Link>
             </li>
           </ul>
         </div>
 
         <div>
-          <h3>Contact Us</h3>
+          <h3>{t("Contact Us")}</h3>
           <a href="tel:+12156092154">215-609-2154</a>
-          <p>Philadelphia & Central Pennsylvania</p>
+          <p>{t("Philadelphia & Central Pennsylvania")}</p>
         </div>
       </div>
 
       <div className="footer-bottom">
-        © {new Date().getFullYear()} SW Contractor LLC. All rights reserved.
+        © {new Date().getFullYear()} SW Contractor LLC. {t("All rights reserved.")}
       </div>
     </footer>
   );

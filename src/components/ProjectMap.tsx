@@ -1,3 +1,4 @@
+import { useLanguage } from "../i18n/language";
 import { useEffect, useRef, useState } from "react";
 import type { GalleryProject } from "../data/projects";
 import type { Map, Marker } from "maplibre-gl";
@@ -16,6 +17,7 @@ export default function ProjectMap({
   visibleProjects,
   onSelectProject,
 }: ProjectMapProps) {
+  const { t } = useLanguage();
   const container = useRef<HTMLDivElement>(null);
   const readyMap = useRef<{ map: Map; Marker: typeof Marker } | null>(null);
   const [status, setStatus] = useState<
@@ -32,7 +34,7 @@ export default function ProjectMap({
       button.className = "project-map-pin";
       button.setAttribute(
         "aria-label",
-        `View ${project.isDemo ? "demo " : ""}${project.title} in ${project.location}`,
+        `View ${project.isDemo ? "demo " : ""}${t(project.title)} in ${t(project.location)}`,
       );
       button.setAttribute("aria-controls", "project-details");
       button.addEventListener("click", () => onSelectProject(project));
@@ -43,7 +45,7 @@ export default function ProjectMap({
     });
 
     return () => markers.forEach((marker) => marker.remove());
-  }, [status, visibleProjects, onSelectProject]);
+  }, [status, visibleProjects, onSelectProject, t]);
 
   useEffect(() => {
     const element = container.current;
@@ -110,11 +112,11 @@ export default function ProjectMap({
   }, []);
 
   const statusMessage = {
-    loading: "Loading map…",
-    slow: "The map is taking longer than expected to load.",
+    loading: t("Loading map…"),
+    slow: t("The map is taking longer than expected to load."),
     ready: "",
     unavailable:
-      "Map unavailable. We serve Philadelphia and Central Pennsylvania.",
+      t("Map unavailable. We serve Philadelphia and Central Pennsylvania."),
   }[status];
 
   return (
@@ -124,7 +126,7 @@ export default function ProjectMap({
           ref={container}
           className="project-map"
           role="region"
-          aria-label="Map of Philadelphia and Central Pennsylvania"
+          aria-label={t("Map of Philadelphia and Central Pennsylvania")}
         />
       </div>
       {statusMessage && (

@@ -54,11 +54,14 @@ To add a comparison, place the two images in `src/assets/projects/`, import them
 
 For additional job photos, add a separate `photos` array to the project with imported `src`, descriptive `alt`, and optional `caption` values. These photos appear below the map when the project is selected.
 
+## Languages
+
+Use the language selector in the main navigation to switch between English and Spanish. The browser remembers the selection. When adding site copy or a project description, add its Spanish translation in `src/i18n/es.ts`. English is shown when a translation is missing. Basemap labels are supplied by OpenFreeMap.
+
 ## Roadmap
 
 - Replace the demo marker and illustrations with approved project details and photos.
 - Configure the live estimate notification inbox and verify delivery before launch.
-- Add English and Spanish language options.
 - Build a Spanish-friendly dashboard for managing projects and photos.
 
 Before launch, replace the watermarked hero image and service placeholders with approved photos.

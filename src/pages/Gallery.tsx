@@ -1,3 +1,4 @@
+import { useLanguage } from "../i18n/language";
 import BeforeAfter from "../components/BeforeAfter";
 import { useMemo, useState } from "react";
 import { projects, type GalleryProject } from "../data/projects";
@@ -9,6 +10,7 @@ import "../styles/Gallery.css";
 const featuredProject = projects.find((project) => project.comparison);
 
 export default function Gallery() {
+  const { t } = useLanguage();
   const [selectedProject, setSelectedProject] = useState<GalleryProject | null>(
     null,
   );
@@ -35,10 +37,10 @@ export default function Gallery() {
   return (
     <main className="gallery-page">
       <header className="gallery-banner">
-        <h1>Project Gallery</h1>
-        <p>Explore completed roofing and gutter projects.</p>
+        <h1>{t("Project Gallery")}</h1>
+        <p>{t("Explore completed roofing and gutter projects.")}</p>
         <Link to="/gallery#project-map" className="btn gallery-map-link">
-          View Map
+          {t("View Map")}
         </Link>
       </header>
 
@@ -48,18 +50,18 @@ export default function Gallery() {
         aria-labelledby="comparison-title"
       >
         <div className="container">
-          <h2 id="comparison-title">Before and After</h2>
+          <h2 id="comparison-title">{t("Before and After")}</h2>
           {comparisonProject?.comparison ? (
             <>
-              <h3>{comparisonProject.title} · {comparisonProject.location}</h3>
-              {comparisonProject.isDemo && <p>Demo project with roof illustrations.</p>}
+              <h3>{t(comparisonProject.title)} · {t(comparisonProject.location)}</h3>
+              {comparisonProject.isDemo && <p>{t("Demo project with roof illustrations.")}</p>}
               <BeforeAfter
                 key={comparisonProject.id}
                 {...comparisonProject.comparison}
               />
             </>
           ) : (
-            <p>Before-and-after photos are coming soon.</p>
+            <p>{t("Before-and-after photos are coming soon.")}</p>
           )}
         </div>
       </section>
@@ -70,23 +72,25 @@ export default function Gallery() {
         aria-labelledby="map-title"
       >
         <div className="container">
-          <h2 id="map-title">Project Map</h2>
+          <h2 id="map-title">{t("Project Map")}</h2>
           <div className="project-filter">
-            <label htmlFor="project-service-filter">Filter by service</label>
+            <label htmlFor="project-service-filter">{t("Filter by service")}</label>
             <select
               id="project-service-filter"
               value={serviceFilter}
               onChange={(event) => changeServiceFilter(event.currentTarget.value)}
             >
-              <option value="">All services</option>
+              <option value="">{t("All services")}</option>
               {services.map((service) => (
-                <option key={service.id} value={service.id}>{service.title}</option>
+                <option key={service.id} value={service.id}>{t(service.title)}</option>
               ))}
             </select>
             <p role="status">
               {visibleProjects.length === 0
-                ? "No projects match this service."
-                : `${visibleProjects.length} ${visibleProjects.length === 1 ? "project" : "projects"} shown`}
+                ? t("No projects match this service.")
+                : (visibleProjects.length === 1
+                  ? t("1 project shown")
+                  : t("{count} projects shown", { count: visibleProjects.length }))}
             </p>
           </div>
           <ProjectMap
@@ -94,7 +98,7 @@ export default function Gallery() {
             onSelectProject={setSelectedProject}
           />
 
-          <ul className="project-map-list" aria-label="Gallery projects">
+          <ul className="project-map-list" aria-label={t("Gallery projects")}>
             {visibleProjects.map((project) => (
               <li key={project.id}>
                 <button
@@ -103,8 +107,8 @@ export default function Gallery() {
                   aria-controls="project-details"
                   onClick={() => setSelectedProject(project)}
                 >
-                  {project.isDemo && "Demo: "}
-                  {project.title} · {project.location}
+                  {project.isDemo && t("Demo: ")}
+                  {t(project.title)} · {t(project.location)}
                 </button>
               </li>
             ))}
@@ -112,42 +116,45 @@ export default function Gallery() {
 
           <div id="project-details" className="project-details">
             <p className="gallery-sr-only" role="status">
-              {selectedProject && `Showing ${selectedProject.title} in ${selectedProject.location}.`}
+              {selectedProject && t("Showing {title} in {location}.", {
+                title: t(selectedProject.title),
+                location: t(selectedProject.location),
+              })}
             </p>
             {selectedProject ? (
               <article>
-                <h3>{selectedProject.title}</h3>
-                <p>{selectedProject.location}</p>
+                <h3>{t(selectedProject.title)}</h3>
+                <p>{t(selectedProject.location)}</p>
                 {selectedProject.isDemo && (
-                  <p><strong>Demo project.</strong> This is an illustrative example.</p>
+                  <p><strong>{t("Demo project.")}</strong>{" "}{t("This is an illustrative example.")}</p>
                 )}
-                <p>{selectedProject.description}</p>
-                <h4 className="project-photos-title">Project Photos</h4>
+                <p>{t(selectedProject.description)}</p>
+                <h4 className="project-photos-title">{t("Project Photos")}</h4>
                 {selectedProject.photos?.length ? (
                   <ul className="project-photo-grid">
                     {selectedProject.photos.map((photo) => (
                       <li key={photo.src}>
                         <figure>
-                          <img src={photo.src} alt={photo.alt} loading="lazy" />
-                          {photo.caption && <figcaption>{photo.caption}</figcaption>}
+                          <img src={photo.src} alt={t(photo.alt)} loading="lazy" />
+                          {photo.caption && <figcaption>{t(photo.caption)}</figcaption>}
                         </figure>
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <p>Project photos are coming soon.</p>
+                  <p>{t("Project photos are coming soon.")}</p>
                 )}
                 {selectedProject.comparison && (
                   <Link to="/gallery#before-after" className="project-comparison-link">
-                    View this project’s before-and-after comparison
+                    {t("View this project’s before-and-after comparison")}
                   </Link>
                 )}
               </article>
             ) : (
               <p>
                 {visibleProjects.length
-                  ? "Select a pin or project to see its details."
-                  : "Choose another service to browse projects."}
+                  ? t("Select a pin or project to see its details.")
+                  : t("Choose another service to browse projects.")}
               </p>
             )}
           </div>

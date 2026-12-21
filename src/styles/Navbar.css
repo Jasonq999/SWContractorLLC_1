@@ -66,3 +66,26 @@
   outline: 3px solid var(--white);
   outline-offset: 4px;
 }
+
+.language-switcher {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--lavender);
+  border-radius: 8px;
+  background: var(--navy);
+  color: var(--white);
+  font: inherit;
+}
+
+.language-switcher:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+  .navbar-links {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px 18px;
+  }
+}

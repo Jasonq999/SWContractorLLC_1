@@ -68,7 +68,7 @@ With Supabase configured, approved accounts can sign in and save private drafts 
 
 - Replace the demo marker and illustrations with approved project details and photos.
 - Configure the live estimate notification inbox and verify delivery before launch.
-- Add map pin placement, photo uploads, and publishing to the project dashboard.
+- Add photo uploads and publishing to the project dashboard.
 
 Before launch, replace the watermarked hero image and service placeholders with approved photos.
 
@@ -81,4 +81,7 @@ Before launch, replace the watermarked hero image and service placeholders with 
 5. Restart Vite and open `/admin`. Sign in from two browsers and verify a draft saved in one loads in the other. Test that a signed-out visitor sees the login and an account without membership is denied.
 6. Set the Vite variables in the hosting build settings, rebuild, and use the deployed site’s `/admin` address.
 
-Local browser drafts are kept separate. Download any drafts you want to keep and re-enter them after setting up shared storage. Map pin placement, photos, and public publishing are separate milestones.
+Local browser drafts are kept separate. Download any drafts you want to keep and re-enter them after setting up shared storage. Apply `supabase/migrations/202612210002_project_draft_coordinates.sql` once after the initial migration. Existing drafts can still be opened and saved without a pin. In `/admin`, open **Choose Location on Map** and search for a Pennsylvania place or a Philadelphia neighborhood. Choose a result to move the map, then place an approximate pin and save the draft. Pins stay private until publishing is implemented.
+
+
+Search runs in the browser using a bundled list. Selecting a result centers the map without changing the pin. The list uses representative points from the [2025 U.S. Census Bureau Places Gazetteer](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2025.html) and derives approximate neighborhood centers from [Philadelphia Neighborhoods by Robert Cheetham via OpenDataPhilly](https://opendataphilly.org/datasets/philadelphia-neighborhoods/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Search terms stay in the browser. Map tiles still require an internet connection.

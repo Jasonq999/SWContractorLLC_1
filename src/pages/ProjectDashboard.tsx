@@ -1,9 +1,10 @@
-import { useState, type FormEvent } from "react";
+import { useCallback, useState, type FormEvent } from "react";
 import { services } from "../data/services";
 import { useLanguage } from "../i18n/language";
 import "../styles/ProjectDashboard.css";
 
-import type { ProjectDraft } from "../lib/projectDrafts";
+import DraftLocationPicker from "../components/DraftLocationPicker";
+import type { DraftCoordinates, ProjectDraft } from "../lib/projectDrafts";
 
 const storageKey = "sw-contractor-project-drafts";
 const emptyDraft: ProjectDraft = {
@@ -12,9 +13,10 @@ const emptyDraft: ProjectDraft = {
   location: "",
   serviceId: "",
   description: "",
+  coordinates: null,
 };
 
-function isDraft(value: unknown): value is ProjectDraft {
+function isDraft(value: unknown): value is Omit<ProjectDraft, "coordinates"> & { coordinates?: unknown } {
   if (!value || typeof value !== "object") return false;
   const draft = value as Record<string, unknown>;
   return ["id", "title", "location", "serviceId", "description"].every(
@@ -25,7 +27,16 @@ function isDraft(value: unknown): value is ProjectDraft {
 function loadDrafts(): ProjectDraft[] {
   try {
     const stored: unknown = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
-    return Array.isArray(stored) ? stored.filter(isDraft) : [];
+    return Array.isArray(stored) ? stored.filter(isDraft).map((draft) => {
+      const point = draft.coordinates;
+      const coordinates: DraftCoordinates | null =
+        Array.isArray(point) && point.length === 2 &&
+        typeof point[0] === "number" && Math.abs(point[0]) <= 180 &&
+        typeof point[1] === "number" && Math.abs(point[1]) <= 85
+          ? [point[0], point[1]]
+          : null;
+      return { ...draft, coordinates };
+    }) : [];
   } catch {
     return [];
   }
@@ -45,14 +56,21 @@ export default function ProjectDashboard({
   const [editor, setEditor] = useState(emptyDraft);
   const [message, setMessage] = useState("");
   const [saving, setSaving] = useState(false);
+  const [showLocationPicker, setShowLocationPicker] = useState(false);
 
-  function updateField(field: Exclude<keyof ProjectDraft, "id">, value: string) {
+  const updateCoordinates = useCallback((coordinates: DraftCoordinates | null) => {
+    setEditor((current) => ({ ...current, coordinates }));
+    setMessage("");
+  }, []);
+
+  function updateField(field: Exclude<keyof ProjectDraft, "id" | "coordinates">, value: string) {
     setEditor((current) => ({ ...current, [field]: value }));
     setMessage("");
   }
 
   function openEditor(draft: ProjectDraft) {
     setEditor(draft);
+    setShowLocationPicker(false);
     setMessage("");
   }
 
@@ -156,6 +174,43 @@ export default function ProjectDashboard({
             <input disabled={saving} required maxLength={120} value={editor.location}
               onChange={(event) => updateField("location", event.currentTarget.value)} />
           </label>
+          <section className="dashboard-location" aria-labelledby="draft-location-title">
+            <h3 id="draft-location-title">{t("Map Location")}</h3>
+            <p>{t("Choose a nearby public location or neighborhood for the pin.")}</p>
+            <p role="status">
+              {editor.coordinates
+                ? t("Pin set at {latitude}, {longitude}.", {
+                    latitude: editor.coordinates[1].toFixed(3),
+                    longitude: editor.coordinates[0].toFixed(3),
+                  })
+                : t("No pin selected. You can save without a pin.")}
+            </p>
+            <div className="dashboard-actions">
+              <button
+                type="button"
+                disabled={saving}
+                aria-expanded={showLocationPicker}
+                onClick={() => setShowLocationPicker((current) => !current)}
+              >
+                {t(showLocationPicker ? "Close Map" : "Choose Location on Map")}
+              </button>
+              {editor.coordinates && (
+                <button type="button" disabled={saving} onClick={() => updateCoordinates(null)}>
+                  {t("Clear Pin")}
+                </button>
+              )}
+            </div>
+            {showLocationPicker && (
+              <>
+                <p>{t("Click the map to place a pin, or move the map and use its center.")}</p>
+                <DraftLocationPicker
+                  value={editor.coordinates}
+                  onChange={updateCoordinates}
+                  disabled={saving}
+                />
+              </>
+            )}
+          </section>
           <label>
             {t("Service")}
             <select disabled={saving} value={editor.serviceId}

@@ -148,7 +148,23 @@ const spanish: Readonly<Record<string, string>> = {
   "Drafts are private and available when you sign in on another device.": "Los borradores son privados. Puede verlos al iniciar sesión en otro dispositivo.",
   "Draft saved online.": "Borrador guardado en línea.",
   "Could not save this draft. Your entries are still in the form.": "No se pudo guardar el borrador. Los datos siguen en el formulario.",
-  "Saving…": "Guardando…"
+  "Saving…": "Guardando…",
+  "Map Location": "Ubicación en el mapa",
+  "Choose a nearby public location or neighborhood for the pin.": "Coloque el marcador en un lugar público cercano o en el vecindario.",
+  "Pin set at {latitude}, {longitude}.": "Marcador en {latitude}, {longitude}.",
+  "No pin selected. You can save without a pin.": "No hay un marcador. Puede guardar el borrador sin marcar una ubicación.",
+  "Close Map": "Cerrar mapa",
+  "Choose Location on Map": "Elegir ubicación en el mapa",
+  "Clear Pin": "Quitar marcador",
+  "Click the map to place a pin, or move the map and use its center.": "Toque el mapa para colocar un marcador, o mueva el mapa y use el centro.",
+  "Map for choosing a project location": "Mapa para elegir la ubicación del proyecto",
+  "Could not open the location map.": "No se pudo abrir el mapa de ubicaciones.",
+  "Place pin at map center": "Colocar marcador en el centro del mapa",
+  "Search city or neighborhood": "Buscar ciudad o vecindario",
+  "Try Reading or Fishtown": "Pruebe Reading o Fishtown",
+  "Location search results": "Resultados de búsqueda de ubicaciones",
+  "Map centered on {place}. Choose where to place the pin.": "Mapa centrado en {place}. Elija dónde colocar el marcador.",
+  "No match. Try a Pennsylvania place or Philadelphia neighborhood.": "No hay resultados. Pruebe con una localidad de Pensilvania o un vecindario de Filadelfia."
 };
 
 export default spanish;

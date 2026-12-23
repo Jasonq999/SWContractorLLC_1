@@ -81,3 +81,46 @@
 .admin-access .dashboard-editor {
   width: min(100%, 460px);
 }
+
+.dashboard-location,
+.draft-location-picker {
+  display: grid;
+  gap: 8px;
+}
+
+.draft-location-map-frame {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.draft-location-map {
+  height: clamp(260px, 45vh, 400px);
+}
+
+.draft-place-search {
+  display: grid;
+  gap: 6px;
+}
+
+.draft-place-search > p:empty {
+  display: none;
+}
+
+.draft-place-results {
+  display: grid;
+  gap: 4px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.draft-place-results button {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--navy);
+  border-radius: 6px;
+  background: var(--white);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}

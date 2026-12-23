@@ -124,3 +124,34 @@
   font: inherit;
   text-align: left;
 }
+
+.dashboard-photos,
+.dashboard-photo-list li {
+  display: grid;
+  gap: 8px;
+}
+
+.dashboard-photos {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--lavender);
+}
+
+.dashboard-photo-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 12px;
+}
+
+.dashboard-photo-list li {
+  min-width: 0;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--white);
+}
+
+.dashboard-photo-list img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}

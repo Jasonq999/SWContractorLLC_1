@@ -3,6 +3,7 @@ import { services } from "../data/services";
 import { useLanguage } from "../i18n/language";
 import "../styles/ProjectDashboard.css";
 
+import DraftPhotos from "../components/DraftPhotos";
 import DraftLocationPicker from "../components/DraftLocationPicker";
 import type { DraftCoordinates, ProjectDraft } from "../lib/projectDrafts";
 
@@ -228,6 +229,11 @@ export default function ProjectDashboard({
           </label>
           <button type="submit" className="btn" disabled={saving}>{t(saving ? "Saving…" : "Save Draft")}</button>
           <p role="status">{message && t(message)}</p>
+          {onSaveSharedDraft && (
+            drafts.some((draft) => draft.id === editor.id)
+              ? <DraftPhotos key={editor.id} draftId={editor.id} />
+              : <p>{t("Save the draft before uploading photos.")}</p>
+          )}
         </form>
       </div>
     </main>

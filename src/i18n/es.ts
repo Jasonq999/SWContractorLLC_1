@@ -164,7 +164,28 @@ const spanish: Readonly<Record<string, string>> = {
   "Try Reading or Fishtown": "Pruebe Reading o Fishtown",
   "Location search results": "Resultados de búsqueda de ubicaciones",
   "Map centered on {place}. Choose where to place the pin.": "Mapa centrado en {place}. Elija dónde colocar el marcador.",
-  "No match. Try a Pennsylvania place or Philadelphia neighborhood.": "No hay resultados. Pruebe con una localidad de Pensilvania o un vecindario de Filadelfia."
+  "No match. Try a Pennsylvania place or Philadelphia neighborhood.": "No hay resultados. Pruebe con una localidad de Pensilvania o un vecindario de Filadelfia.",
+  "General project photo": "Foto general del proyecto",
+  "Draft Photos": "Fotos del borrador",
+  "Photos stay private. Use one Before photo, one After photo, and additional general photos.": "Las fotos son privadas. Puede agregar una foto de Antes, una de Después y fotos generales.",
+  "Loading photos…": "Cargando fotos…",
+  "Could not load photos. Try refreshing the photo list.": "No se pudieron cargar las fotos. Actualice la lista e inténtelo de nuevo.",
+  "Photo Type": "Tipo de foto",
+  "Choose a photo": "Elegir una foto",
+  "JPG, PNG, or WebP up to 8 MB.": "JPG, PNG o WebP de hasta 8 MB.",
+  "Choose a JPG, PNG, or WebP image up to 8 MB.": "Elija una imagen JPG, PNG o WebP de hasta 8 MB.",
+  "Remove the existing comparison photo before adding a replacement.": "Quite la foto de comparación actual antes de reemplazarla.",
+  "Photo uploaded to this draft.": "Foto subida a este borrador.",
+  "Could not confirm the upload. Refresh the photos before retrying.": "No se pudo confirmar la carga. Actualice las fotos antes de volver a intentarlo.",
+  "Remove this photo from the draft?": "¿Quitar esta foto del borrador?",
+  "Photo removed.": "Foto eliminada.",
+  "Could not confirm removal. Refresh the photos to check.": "No se pudo confirmar la eliminación. Actualice las fotos para comprobarlo.",
+  "Working…": "Procesando…",
+  "Upload Photo": "Subir foto",
+  "Refresh Photos": "Actualizar fotos",
+  "Remove Photo": "Quitar foto",
+  "No photos uploaded yet.": "Todavía no se han subido fotos.",
+  "Save the draft before uploading photos.": "Guarde el borrador antes de subir fotos."
 };
 
 export default spanish;

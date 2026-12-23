@@ -68,7 +68,7 @@ With Supabase configured, approved accounts can sign in and save private drafts 
 
 - Replace the demo marker and illustrations with approved project details and photos.
 - Configure the live estimate notification inbox and verify delivery before launch.
-- Add photo uploads and publishing to the project dashboard.
+- Add preview and publishing to the project dashboard.
 
 Before launch, replace the watermarked hero image and service placeholders with approved photos.
 
@@ -85,3 +85,10 @@ Local browser drafts are kept separate. Download any drafts you want to keep and
 
 
 Search runs in the browser using a bundled list. Selecting a result centers the map without changing the pin. The list uses representative points from the [2025 U.S. Census Bureau Places Gazetteer](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2025.html) and derives approximate neighborhood centers from [Philadelphia Neighborhoods by Robert Cheetham via OpenDataPhilly](https://opendataphilly.org/datasets/philadelphia-neighborhoods/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Search terms stay in the browser. Map tiles still require an internet connection.
+
+
+### Upload private draft photos
+
+Run `supabase/migrations/202612220003_project_draft_photos.sql` once after the two existing migrations. The migration creates a private Storage bucket. Sign in to `/admin`, save a draft, and open its **Draft Photos** section. Choose General, Before, or After and upload a JPG, PNG, or WebP image up to 8 MB. Convert HEIC photos before uploading.
+
+Each draft can have one Before photo and one After photo. Remove an existing comparison photo to replace it. Use **Refresh Photos** to renew previews. Photo files are private and are not included in downloaded draft JSON or displayed in the public Gallery.

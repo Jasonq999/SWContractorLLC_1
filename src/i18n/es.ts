@@ -185,7 +185,29 @@ const spanish: Readonly<Record<string, string>> = {
   "Refresh Photos": "Actualizar fotos",
   "Remove Photo": "Quitar foto",
   "No photos uploaded yet.": "Todavía no se han subido fotos.",
-  "Save the draft before uploading photos.": "Guarde el borrador antes de subir fotos."
+  "Save the draft before uploading photos.": "Guarde el borrador antes de subir fotos.",
+  "Gallery Publication": "Publicación en la galería",
+  "This project is in the public Gallery.": "Este proyecto está en la galería pública.",
+  "This project is private.": "Este proyecto es privado.",
+  "The preview uses the last saved draft and its current photos.": "La vista previa muestra el último borrador guardado y sus fotos actuales.",
+  "Preview for Gallery": "Vista previa para la galería",
+  "Public Gallery Preview": "Vista previa de la galería pública",
+  "Save an approximate map pin before publishing.": "Guarde un marcador aproximado antes de publicar.",
+  "Project photo preview": "Vista previa de la foto del proyecto",
+  "Some photo previews could not load. Open the preview again.": "No se pudieron cargar algunas fotos. Abra la vista previa de nuevo.",
+  "I approve this description, approximate pin, and these photos for public display.": "Apruebo la publicación de esta descripción, este marcador aproximado y estas fotos.",
+  "Publish Project": "Publicar proyecto",
+  "Publish Update": "Publicar cambios",
+  "Unpublish": "Quitar de la galería",
+  "Remove this project from the public Gallery?": "¿Quitar este proyecto de la galería pública?",
+  "Project published to the Gallery.": "Proyecto publicado en la galería.",
+  "Project removed from the Gallery. Your draft is still saved.": "El proyecto se quitó de la galería. Su borrador sigue guardado.",
+  "Could not check the publishing status.": "No se pudo verificar el estado de publicación.",
+  "Could not load the preview. Try again.": "No se pudo cargar la vista previa. Inténtelo de nuevo.",
+  "Could not confirm publication. Open a fresh preview to check the status.": "No se pudo confirmar la publicación. Abra la vista previa de nuevo para verificar el estado.",
+  "Could not confirm removal. Open a fresh preview to check the status.": "No se pudo confirmar que el proyecto se quitó. Abra la vista previa de nuevo para verificar el estado.",
+  "Loading projects…": "Cargando proyectos…",
+  "Could not load projects. Please try again later.": "No se pudieron cargar los proyectos. Inténtelo más tarde."
 };
 
 export default spanish;

@@ -1,3 +1,4 @@
+import DraftPublication from "../components/DraftPublication";
 import { useCallback, useState, type FormEvent } from "react";
 import { services } from "../data/services";
 import { useLanguage } from "../i18n/language";
@@ -126,6 +127,8 @@ export default function ProjectDashboard({
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  const savedDraft = drafts.find((draft) => draft.id === editor.id);
+
   return (
     <main className="container project-dashboard">
       <header>
@@ -230,8 +233,17 @@ export default function ProjectDashboard({
           <button type="submit" className="btn" disabled={saving}>{t(saving ? "Saving…" : "Save Draft")}</button>
           <p role="status">{message && t(message)}</p>
           {onSaveSharedDraft && (
-            drafts.some((draft) => draft.id === editor.id)
-              ? <DraftPhotos key={editor.id} draftId={editor.id} />
+            savedDraft
+              ? (
+                <>
+                  <DraftPhotos key={savedDraft.id} draftId={savedDraft.id} />
+                  <DraftPublication
+                    key={JSON.stringify(savedDraft)}
+                    draft={savedDraft}
+                    disabled={saving}
+                  />
+                </>
+              )
               : <p>{t("Save the draft before uploading photos.")}</p>
           )}
         </form>

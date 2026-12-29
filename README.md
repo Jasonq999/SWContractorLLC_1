@@ -28,7 +28,7 @@ Open the local URL printed by Vite, usually http://localhost:5173. The current f
 | `/` | Introduces the company and links to individual services |
 | `/about` | Presents the company history, mission, and values |
 | `/services` | Lists five roofing and gutter services and the regions served |
-| `/gallery` | Reserves space for before-and-after photos and a project map |
+| `/gallery` | Shows published projects, map pins, and available before-and-after photos |
 | `/contact` | Provides click-to-call and an estimate form when configured |
 
 ## Online estimate requests
@@ -50,7 +50,7 @@ When hosting the production build, configure the server to serve `index.html` fo
 
 Edit `src/data/projects.ts` to add projects. Set a project’s optional `serviceId` to an ID from `src/data/services.ts` to include it in that service filter. Projects without a service ID appear under All services. Coordinates use longitude followed by latitude. The demo pin uses a city-level location. Use an approximate location for residential jobs and publish only approved details and photos.
 
-To add a comparison, place the two images in `src/assets/projects/`, import them in `src/data/projects.ts`, and add a `comparison` entry with `before` and `after` image URLs and alt text. Use photos taken from the same angle with matching crops. The demo uses roof illustrations. The first project with a comparison appears above the map by default. Selecting a project with its own comparison updates that section.
+To add a comparison, place the two images in `src/assets/projects/`, import them in `src/data/projects.ts`, and add a `comparison` entry with `before` and `after` image URLs and alt text. Use photos taken from the same angle with matching crops. The demo uses roof illustrations. The newest published job with both a Before and an After photo appears above the map. Map pins and service filters only change the results and details below.
 
 For additional job photos, add a separate `photos` array to the project with imported `src`, descriptive `alt`, and optional `caption` values. These photos appear below the map when the project is selected.
 
@@ -62,13 +62,13 @@ Use the language selector in the main navigation to switch between English and S
 
 Open `/admin` to create, edit, and download project drafts. Choose Español in the main navigation for Spanish. Use a city or general area for the job location.
 
-With Supabase configured, approved accounts can sign in and save private drafts across devices. The local draft editor remains available in development without Supabase. The public gallery uses `src/data/projects.ts`.
+With Supabase configured, approved accounts can sign in and save private drafts across devices. The local draft editor remains available in development without Supabase. The public Gallery reads published projects from Supabase.
 
 ## Roadmap
 
 - Replace the demo marker and illustrations with approved project details and photos.
 - Configure the live estimate notification inbox and verify delivery before launch.
-- Add preview and publishing to the project dashboard.
+- Publish approved projects after the Christmas reveal.
 
 Before launch, replace the watermarked hero image and service placeholders with approved photos.
 
@@ -81,7 +81,7 @@ Before launch, replace the watermarked hero image and service placeholders with 
 5. Restart Vite and open `/admin`. Sign in from two browsers and verify a draft saved in one loads in the other. Test that a signed-out visitor sees the login and an account without membership is denied.
 6. Set the Vite variables in the hosting build settings, rebuild, and use the deployed site’s `/admin` address.
 
-Local browser drafts are kept separate. Download any drafts you want to keep and re-enter them after setting up shared storage. Apply `supabase/migrations/202612210002_project_draft_coordinates.sql` once after the initial migration. Existing drafts can still be opened and saved without a pin. In `/admin`, open **Choose Location on Map** and search for a Pennsylvania place or a Philadelphia neighborhood. Choose a result to move the map, then place an approximate pin and save the draft. Pins stay private until publishing is implemented.
+Local browser drafts are kept separate. Download any drafts you want to keep and re-enter them after setting up shared storage. Apply `supabase/migrations/202612210002_project_draft_coordinates.sql` once after the initial migration. Existing drafts can still be opened and saved without a pin. In `/admin`, open **Choose Location on Map** and search for a Pennsylvania place or a Philadelphia neighborhood. Choose a result to move the map, then place an approximate pin and save the draft. Pins stay private until you publish the project.
 
 
 Search runs in the browser using a bundled list. Selecting a result centers the map without changing the pin. The list uses representative points from the [2025 U.S. Census Bureau Places Gazetteer](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2025.html) and derives approximate neighborhood centers from [Philadelphia Neighborhoods by Robert Cheetham via OpenDataPhilly](https://opendataphilly.org/datasets/philadelphia-neighborhoods/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Search terms stay in the browser. Map tiles still require an internet connection.
@@ -91,4 +91,14 @@ Search runs in the browser using a bundled list. Selecting a result centers the 
 
 Run `supabase/migrations/202612220003_project_draft_photos.sql` once after the two existing migrations. The migration creates a private Storage bucket. Sign in to `/admin`, save a draft, and open its **Draft Photos** section. Choose General, Before, or After and upload a JPG, PNG, or WebP image up to 8 MB. Convert HEIC photos before uploading.
 
-Each draft can have one Before photo and one After photo. Remove an existing comparison photo to replace it. Use **Refresh Photos** to renew previews. Photo files are private and are not included in downloaded draft JSON or displayed in the public Gallery.
+Each draft can have one Before photo and one After photo. Remove an existing comparison photo to replace it. Use **Refresh Photos** to renew previews. Original photo files stay private and are not included in downloaded draft JSON.
+
+
+### Preview and publish a Gallery project
+
+1. Run `supabase/migrations/202612230004_publish_gallery_projects.sql` once after the earlier migrations.
+2. Save a draft with an approximate pin and upload any photos you want to share. Open **Preview for Gallery**. Review the saved description, coordinates, and photos, then approve and publish.
+3. Open `/gallery` in a signed-out window and verify the published pin. Upload both Before and After photos to the same draft, then publish or publish an update to enable the featured slider. The Gallery stays empty until a project is published.
+4. Use **Publish Update** to replace the public snapshot after editing, or **Unpublish** to take it down while keeping the draft.
+
+Publishing makes resized JPEG copies without the original photo metadata. Public previews use signed URLs that last ten minutes. Previously issued links can remain usable until expiration after unpublishing. Published text and photos can be copied by visitors. Unused publication copies stay private in Storage and can be cleaned up separately.

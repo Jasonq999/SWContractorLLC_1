@@ -155,3 +155,25 @@
   aspect-ratio: 4 / 3;
   object-fit: contain;
 }
+
+.dashboard-publication-preview {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--lavender);
+  border-radius: 8px;
+  background: var(--white);
+}
+
+.dashboard-editor .dashboard-publish-approval {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dashboard-editor .dashboard-publish-approval input {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  flex: 0 0 auto;
+}
